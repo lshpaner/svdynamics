@@ -9,7 +9,11 @@ from sklearn.base import BaseEstimator, ClassifierMixin, RegressorMixin
 from sklearn.svm import SVC, SVR
 from sklearn.utils.validation import check_is_fitted
 
-from .kernels import AdaptiveCompositeKernel, CompositeKernel
+from .kernels import (
+    AdaptiveCompositeKernel,
+    CompositeKernel,
+    DomainAdaptiveCompositeKernel,
+)
 
 
 KernelArg = Union[str, CompositeKernel, Any]
@@ -38,10 +42,21 @@ class SVDClassifier(BaseEstimator, ClassifierMixin):
     def __sklearn_is_fitted__(self) -> bool:
         return hasattr(self, "_model")
 
-    def fit(self, X: np.ndarray, y: np.ndarray) -> "SVDClassifier":
+    def fit(
+        self, X: np.ndarray, y: np.ndarray, domains: Optional[np.ndarray] = None
+    ) -> "SVDClassifier":
+        """Fit the classifier; domains are required for domain-adaptive kernels."""
+        if isinstance(self.kernel, DomainAdaptiveCompositeKernel):
+            if domains is None:
+                raise ValueError("domains are required for DomainAdaptiveCompositeKernel")
+        elif domains is not None:
+            raise ValueError("domains are only supported with DomainAdaptiveCompositeKernel")
+
         if isinstance(self.kernel, CompositeKernel):
             kernel = copy.deepcopy(self.kernel)
-            if isinstance(kernel, AdaptiveCompositeKernel):
+            if isinstance(kernel, DomainAdaptiveCompositeKernel):
+                kernel.fit(X, y, domains)
+            elif isinstance(kernel, AdaptiveCompositeKernel):
                 kernel.fit(X, y)
             else:
                 kernel.fit_scales(X)
@@ -153,6 +168,11 @@ class SVDRegressor(BaseEstimator, RegressorMixin):
         return hasattr(self, "_model")
 
     def fit(self, X: np.ndarray, y: np.ndarray) -> "SVDRegressor":
+        if isinstance(self.kernel, DomainAdaptiveCompositeKernel):
+            raise TypeError(
+                "DomainAdaptiveCompositeKernel is not supported for regression; "
+                "use CompositeKernel with fixed weights."
+            )
         if isinstance(self.kernel, AdaptiveCompositeKernel):
             raise TypeError(
                 "AdaptiveCompositeKernel learns weights from binary class "
