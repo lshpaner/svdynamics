@@ -86,6 +86,107 @@ print(pred)
 ```
 
 
+## Adaptive kernel weights
+
+`AdaptiveCompositeKernel` learns the kernel weights from the training data
+using kernel-target alignment, instead of taking them as fixed inputs. It
+supports binary classification; for regression or multiclass targets, use
+`CompositeKernel` with fixed weights.
+
+```python
+from sklearn.datasets import make_circles
+from svdynamics import AdaptiveCompositeKernel, SVDClassifier
+
+X, y = make_circles(n_samples=300, noise=0.1, factor=0.4, random_state=0)
+
+clf = SVDClassifier(
+    kernel=AdaptiveCompositeKernel(
+        kernels=["linear", ("rbf", {"gamma": 1.0}), ("poly", {"degree": 2})],
+    ),
+)
+clf.fit(X, y)
+
+# The kernel you pass in is left unchanged; the fitted copy is kernel_
+print(clf.kernel_.weights_)     # learned mixture weights (sum to 1)
+print(clf.kernel_.alignments_)  # alignment score of each base kernel
+```
+
+## Domain-adaptive kernel weights (experimental)
+
+`DomainAdaptiveCompositeKernel` extends alignment-based kernel weighting
+with a penalty for distribution discrepancy between two training domains.
+It supports binary classification with exactly two source-domain labels,
+for example, observations from two different institutions.
+
+For each base kernel, the method computes kernel-target alignment and
+biased squared maximum mean discrepancy (MMD) using the training kernel
+matrix. Nonnegative alignment scores are divided by
+`1 + penalty * relative_discrepancy`, where relative discrepancy is
+the kernel's squared MMD divided by the largest squared MMD among the
+candidate kernels (or zero when that maximum is negligible). Scores
+are normalized to sum to one, with uniform weights as a fallback when
+all scores are negligible. A penalty of zero recovers alignment-based
+weighting; larger nonnegative penalties increase the relative influence
+of domain discrepancy.
+
+```python
+import numpy as np
+from sklearn.datasets import make_classification
+from sklearn.preprocessing import StandardScaler
+from svdynamics import DomainAdaptiveCompositeKernel, SVDClassifier
+
+X, y = make_classification(n_samples=300, n_features=10, random_state=42)
+domains = np.repeat([0, 1], 150)
+X[domains == 1, 0] += 2.0
+
+scaler = StandardScaler().fit(X)
+clf = SVDClassifier(
+    kernel=DomainAdaptiveCompositeKernel(
+        kernels=["linear", "rbf", "poly"],
+        penalty=0.5,
+    ),
+    probability=True,
+    random_state=42,
+)
+clf.fit(scaler.transform(X), y, domains=domains)
+
+print(clf.kernel_.weights_)
+print(clf.kernel_.alignments_)
+print(clf.kernel_.discrepancies_)
+
+# Predictions require features only, not domain labels.
+X_new = np.random.RandomState(43).normal(size=(5, 10))
+print(clf.predict(scaler.transform(X_new)))
+```
+
+Fit preprocessing and kernel weights using training data only. Domain
+labels are required during fitting and are not needed during prediction.
+Regression and multiclass classification are not supported by this kernel.
+
+### Synthetic domain-generalization benchmark
+
+Run from a source checkout:
+
+```bash
+python experiments/domain_shift.py
+```
+
+The benchmark trains on two synthetic source domains and evaluates on an
+unseen third domain across 20 random seeds. With the default experimental
+settings, the observed mean and sample standard deviation were:
+
+| Model | Accuracy | ROC-AUC |
+| --- | ---: | ---: |
+| RBF | 0.7545 ± 0.0333 | 0.9060 ± 0.0270 |
+| Adaptive composite | 0.7275 ± 0.0299 | 0.8652 ± 0.0333 |
+| Domain-adaptive composite | 0.7307 ± 0.0309 | 0.8702 ± 0.0338 |
+
+The domain-adaptive kernel modestly improved both mean metrics relative
+to the unpenalized adaptive composite, but standard RBF performed best.
+This is a heuristic, not a guarantee of domain invariance or improved
+generalization. These results represent one synthetic setting and do not
+establish statistical significance or real-world effectiveness.
+
 ## 📄 Official Documentation
 
 https://lshpaner.github.io/svdynamics
