@@ -2,6 +2,7 @@ from .logo import *
 from .kernels import (
     AdaptiveCompositeKernel,
     CompositeKernel,
+    DomainAdaptiveCompositeKernel,
 )
 from .svm import (
     SVDClassifier,
@@ -12,6 +13,7 @@ from .svm import (
 __all__ = [
     "AdaptiveCompositeKernel",
     "CompositeKernel",
+    "DomainAdaptiveCompositeKernel",
     "SVDClassifier",
     "SVDRegressor",
 ]
