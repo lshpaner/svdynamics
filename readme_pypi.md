@@ -199,7 +199,10 @@ https://lshpaner.github.io/svdynamics
 
 ## 📚 Citing `svdynamics`
 
+Current release: `0.0.1a4`.
+
 If you use `svdynamics` in your research or projects, please consider citing it.
+The following citation refers to the previously archived Zenodo release.
 
 ```bibtex
 @software{shpaner_2026_23872830,
@@ -207,7 +210,6 @@ If you use `svdynamics` in your research or projects, please consider citing it.
   title        = {{svdynamics: Support Vector Dynamics}},
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {0.0.1a3},
   doi          = {10.5281/zenodo.23872830},
   url          = {https://doi.org/10.5281/zenodo.23872830}
 }
