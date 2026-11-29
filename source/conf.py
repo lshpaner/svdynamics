@@ -8,7 +8,7 @@ from docutils.parsers.rst import roles
 project = "svdynamics"
 copyright = "2026, Leon Shpaner"
 author = "Leon Shpaner"
-release = "0.0.1a3"
+release = "0.0.1a4"
 version = release
 
 # -- General configuration ---------------------------------------------------
