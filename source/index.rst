@@ -21,6 +21,10 @@ fixed-weight kernels for classification and regression and adaptive
 kernel-target-alignment weighting for binary classification. Experimental
 domain-adaptive weighting also accounts for discrepancy between two source domains.
 
+.. raw:: html
+
+   <div style="clear: both;"></div>
+
 Highlights
 ----------
 
