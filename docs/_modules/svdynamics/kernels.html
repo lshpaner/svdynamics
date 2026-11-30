@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>svdynamics.kernels &#8212; svdynamics 0.0.1a2 documentation</title>
+    <title>svdynamics.kernels &#8212; svdynamics 0.0.1a4 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd" />
   <script src="../../_static/vendor/fontawesome/6.1.2/js/all.min.js?digest=5b4479735964841361fd"></script>
 
-    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=a5f8885b"></script>
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=ca099c8f"></script>
     <script src="../../_static/doctools.js?v=888ff710"></script>
     <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -117,7 +117,7 @@
   
   
   
-    <p class="title logo__title">svdynamics 0.0.1a2 documentation</p>
+    <p class="title logo__title">svdynamics 0.0.1a4 documentation</p>
   
 </a></div>
     
@@ -140,6 +140,13 @@
                     <li class="nav-item">
                       <a class="nav-link nav-internal" href="../../getting_started.html">
                         Getting started
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="../../domain_adaptation.html">
+                        Domain-adaptive composite kernels
                       </a>
                     </li>
                 
@@ -241,6 +248,13 @@ document.write(`
                     <li class="nav-item">
                       <a class="nav-link nav-internal" href="../../getting_started.html">
                         Getting started
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="../../domain_adaptation.html">
+                        Domain-adaptive composite kernels
                       </a>
                     </li>
                 
@@ -946,6 +960,64 @@ document.write(`
         <span class="bp">self</span><span class="o">.</span><span class="n">fit_scales</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="bp">self</span></div></div>
+
+
+<div class="viewcode-block" id="DomainAdaptiveCompositeKernel"><a class="viewcode-back" href="../../api.html#svdynamics.DomainAdaptiveCompositeKernel">[docs]</a><span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DomainAdaptiveCompositeKernel</span><span class="p">(</span><span class="n">CompositeKernel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Composite kernel with domain-penalized training-only weights.</span>
+
+<span class="sd">    This experimental heuristic balances kernel-target alignment against</span>
+<span class="sd">    relative squared MMD between two training domains. It does not</span>
+<span class="sd">    guarantee domain invariance or out-of-domain generalization.</span>
+
+<span class="sd">    Fit this kernel explicitly with X, binary y, and two-domain labels</span>
+<span class="sd">    before using it as a callable. SVDClassifier does not yet provide</span>
+<span class="sd">    a domain-label interface.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">penalty</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span>
+
+<div class="viewcode-block" id="DomainAdaptiveCompositeKernel.fit"><a class="viewcode-back" href="../../api.html#svdynamics.DomainAdaptiveCompositeKernel.fit">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">X</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">domains</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;DomainAdaptiveCompositeKernel&quot;</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Learn weights from training features, targets, and domains.&quot;&quot;&quot;</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">domain_adaptive_weights</span><span class="p">,</span> <span class="n">kernel_domain_discrepancy</span>
+
+        <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">_binary_targets</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+        <span class="n">domains</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">domains</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">X</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;X must be a two-dimensional array&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">or</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">domains</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;X, y, and domains must contain the same number of samples&quot;</span><span class="p">)</span>
+
+        <span class="c1"># Establish training-only scales before evaluating discrepancies.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fit_scales</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="n">kernel_matrices</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">_compute_kernel</span><span class="p">(</span><span class="n">pk</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span> <span class="o">/</span> <span class="n">scale</span>
+            <span class="k">for</span> <span class="n">pk</span><span class="p">,</span> <span class="n">scale</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_parsed</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">scales_</span><span class="p">)</span>
+        <span class="p">]</span>
+        <span class="n">alignments</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">_kernel_target_alignment</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">eps</span><span class="p">)</span> <span class="k">for</span> <span class="n">K</span> <span class="ow">in</span> <span class="n">kernel_matrices</span><span class="p">],</span>
+            <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">discrepancies</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">kernel_domain_discrepancy</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">domains</span><span class="p">)</span> <span class="k">for</span> <span class="n">K</span> <span class="ow">in</span> <span class="n">kernel_matrices</span><span class="p">],</span>
+            <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">weights</span> <span class="o">=</span> <span class="n">domain_adaptive_weights</span><span class="p">(</span>
+            <span class="n">alignments</span><span class="p">,</span> <span class="n">discrepancies</span><span class="p">,</span> <span class="n">penalty</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">penalty</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">eps</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">alignments_</span> <span class="o">=</span> <span class="n">alignments</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">discrepancies_</span> <span class="o">=</span> <span class="n">discrepancies</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_weights</span> <span class="o">=</span> <span class="n">weights</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">weights_</span> <span class="o">=</span> <span class="n">weights</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span></div></div>
 </pre></div>
 
                 </article>
@@ -987,7 +1059,7 @@ document.write(`
 
   <p class="copyright">
     
-      © Copyright 2026, Leonid Shpaner.
+      © Copyright 2026, Leon Shpaner.
       <br/>
     
   </p>

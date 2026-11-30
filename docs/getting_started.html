@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Getting started &#8212; svdynamics 0.0.1a3 documentation</title>
+    <title>Getting started &#8212; svdynamics 0.0.1a4 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd" />
   <script src="_static/vendor/fontawesome/6.1.2/js/all.min.js?digest=5b4479735964841361fd"></script>
 
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=01800c42"></script>
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=ca099c8f"></script>
     <script src="_static/doctools.js?v=888ff710"></script>
     <script src="_static/sphinx_highlight.js?v=4825356b"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -46,7 +46,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Kernel visualizations" href="visualizations.html" />
+    <link rel="next" title="Domain-adaptive composite kernels" href="domain_adaptation.html" />
     <link rel="prev" title="Welcome to svdynamics!" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">svdynamics 0.0.1a3 documentation</p>
+    <p class="title logo__title">svdynamics 0.0.1a4 documentation</p>
   
 </a></div>
     
@@ -144,6 +144,13 @@
                     <li class="nav-item current active">
                       <a class="nav-link nav-internal" href="#">
                         Getting started
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="domain_adaptation.html">
+                        Domain-adaptive composite kernels
                       </a>
                     </li>
                 
@@ -254,6 +261,13 @@ document.write(`
                 
 
                     <li class="nav-item">
+                      <a class="nav-link nav-internal" href="domain_adaptation.html">
+                        Domain-adaptive composite kernels
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
                       <a class="nav-link nav-internal" href="visualizations.html">
                         Kernel visualizations
                       </a>
@@ -349,7 +363,7 @@ document.write(`
 </pre></div>
 </div>
 <p>For this prerelease specifically:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">svdynamics</span><span class="o">==</span><span class="m">0</span>.0.1a3
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">svdynamics</span><span class="o">==</span><span class="m">0</span>.0.1a4
 </pre></div>
 </div>
 </section>
@@ -520,6 +534,7 @@ its alignment is highest.</p>
 <p>where <span class="math notranslate nohighlight">\(\hat{w}_i\)</span> is a learned weight. When normalization is enabled,
 the base kernels in this expression are understood to be normalized using
 the training-derived scales.</p>
+<p>For domain-aware weighting, see <a class="reference internal" href="domain_adaptation.html"><span class="doc">Domain-adaptive composite kernels</span></a>.</p>
 </section>
 <section id="fixed-versus-adaptive-weighting">
 <h2>Fixed versus adaptive weighting<a class="headerlink" href="#fixed-versus-adaptive-weighting" title="Permalink to this heading">#</a></h2>
@@ -609,11 +624,11 @@ or repair them.</p>
       </div>
     </a>
     <a class="right-next"
-       href="visualizations.html"
+       href="domain_adaptation.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Kernel visualizations</p>
+        <p class="prev-next-title">Domain-adaptive composite kernels</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

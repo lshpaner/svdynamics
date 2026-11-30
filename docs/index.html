@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Welcome to svdynamics! &#8212; svdynamics 0.0.1a3 documentation</title>
+    <title>Welcome to svdynamics! &#8212; svdynamics 0.0.1a4 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd" />
   <script src="_static/vendor/fontawesome/6.1.2/js/all.min.js?digest=5b4479735964841361fd"></script>
 
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=01800c42"></script>
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=ca099c8f"></script>
     <script src="_static/doctools.js?v=888ff710"></script>
     <script src="_static/sphinx_highlight.js?v=4825356b"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -119,7 +119,7 @@
   
   
   
-    <p class="title logo__title">svdynamics 0.0.1a3 documentation</p>
+    <p class="title logo__title">svdynamics 0.0.1a4 documentation</p>
   
 </a></div>
     
@@ -142,6 +142,13 @@
                     <li class="nav-item">
                       <a class="nav-link nav-internal" href="getting_started.html">
                         Getting started
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="domain_adaptation.html">
+                        Domain-adaptive composite kernels
                       </a>
                     </li>
                 
@@ -252,6 +259,13 @@ document.write(`
                 
 
                     <li class="nav-item">
+                      <a class="nav-link nav-internal" href="domain_adaptation.html">
+                        Domain-adaptive composite kernels
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
                       <a class="nav-link nav-internal" href="visualizations.html">
                         Kernel visualizations
                       </a>
@@ -318,7 +332,8 @@ document.write(`
 <p><strong>Support Vector Dynamics</strong> (<code class="docutils literal notranslate"><span class="pre">svdynamics</span></code>) is a lightweight Python library
 for weighted composite kernels in support vector machines. It supports
 fixed-weight kernels for classification and regression and adaptive
-kernel-target-alignment weighting for binary classification.</p>
+kernel-target-alignment weighting for binary classification. Experimental
+domain-adaptive weighting also accounts for discrepancy between two source domains.</p>
 <section id="highlights">
 <h2>Highlights<a class="headerlink" href="#highlights" title="Permalink to this heading">#</a></h2>
 <ul class="simple">
@@ -351,6 +366,12 @@ kernel-target-alignment weighting for binary classification.</p>
 <li class="toctree-l2"><a class="reference internal" href="getting_started.html#package-help">Package help</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="domain_adaptation.html">Domain-adaptive composite kernels</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="domain_adaptation.html#method">Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="domain_adaptation.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="domain_adaptation.html#synthetic-benchmark">Synthetic benchmark</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="visualizations.html">Kernel visualizations</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="visualizations.html#decision-boundaries">Decision boundaries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="visualizations.html#learned-adaptive-kernel-weights">Learned adaptive kernel weights</a></li>
@@ -362,6 +383,8 @@ kernel-target-alignment weighting for binary classification.</p>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api.html#compositekernel">CompositeKernel</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#adaptivecompositekernel">AdaptiveCompositeKernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#domainadaptivecompositekernel">DomainAdaptiveCompositeKernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#domain-weighting-utilities">Domain weighting utilities</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#svdclassifier">SVDClassifier</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#svdregressor">SVDRegressor</a></li>
 </ul>

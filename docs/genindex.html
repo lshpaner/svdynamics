@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; svdynamics 0.0.1a3 documentation</title>
+    <title>Index &#8212; svdynamics 0.0.1a4 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd" />
   <script src="_static/vendor/fontawesome/6.1.2/js/all.min.js?digest=5b4479735964841361fd"></script>
 
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=01800c42"></script>
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=ca099c8f"></script>
     <script src="_static/doctools.js?v=888ff710"></script>
     <script src="_static/sphinx_highlight.js?v=4825356b"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -117,7 +117,7 @@
   
   
   
-    <p class="title logo__title">svdynamics 0.0.1a3 documentation</p>
+    <p class="title logo__title">svdynamics 0.0.1a4 documentation</p>
   
 </a></div>
     
@@ -140,6 +140,13 @@
                     <li class="nav-item">
                       <a class="nav-link nav-internal" href="getting_started.html">
                         Getting started
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="domain_adaptation.html">
+                        Domain-adaptive composite kernels
                       </a>
                     </li>
                 
@@ -241,6 +248,13 @@ document.write(`
                     <li class="nav-item">
                       <a class="nav-link nav-internal" href="getting_started.html">
                         Getting started
+                      </a>
+                    </li>
+                
+
+                    <li class="nav-item">
+                      <a class="nav-link nav-internal" href="domain_adaptation.html">
+                        Domain-adaptive composite kernels
                       </a>
                     </li>
                 
@@ -385,14 +399,18 @@ document.write(`
 </li>
       <li><a href="api.html#svdynamics.SVDClassifier.decision_function_shape">decision_function_shape (svdynamics.SVDClassifier attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api.html#svdynamics.SVDClassifier.degree">degree (svdynamics.SVDClassifier attribute)</a>
 
       <ul>
         <li><a href="api.html#svdynamics.SVDRegressor.degree">(svdynamics.SVDRegressor attribute)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#svdynamics.domain.domain_adaptive_weights">domain_adaptive_weights() (in module svdynamics.domain)</a>
+</li>
+      <li><a href="api.html#svdynamics.DomainAdaptiveCompositeKernel">DomainAdaptiveCompositeKernel (class in svdynamics)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -414,6 +432,8 @@ document.write(`
       <li><a href="api.html#svdynamics.AdaptiveCompositeKernel.fit">fit() (svdynamics.AdaptiveCompositeKernel method)</a>
 
       <ul>
+        <li><a href="api.html#svdynamics.DomainAdaptiveCompositeKernel.fit">(svdynamics.DomainAdaptiveCompositeKernel method)</a>
+</li>
         <li><a href="api.html#svdynamics.SVDClassifier.fit">(svdynamics.SVDClassifier method)</a>
 </li>
         <li><a href="api.html#svdynamics.SVDRegressor.fit">(svdynamics.SVDRegressor method)</a>
@@ -449,6 +469,8 @@ document.write(`
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#svdynamics.domain.kernel_domain_discrepancy">kernel_domain_discrepancy() (in module svdynamics.domain)</a>
+</li>
       <li><a href="api.html#svdynamics.CompositeKernel.kernels">kernels (svdynamics.CompositeKernel attribute)</a>
 </li>
   </ul></td>
@@ -493,6 +515,8 @@ document.write(`
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api.html#svdynamics.CompositeKernel.parsed_kernels">parsed_kernels (svdynamics.CompositeKernel property)</a>
 </li>
+      <li><a href="api.html#svdynamics.DomainAdaptiveCompositeKernel.penalty">penalty (svdynamics.DomainAdaptiveCompositeKernel attribute)</a>
+</li>
       <li><a href="api.html#svdynamics.SVDClassifier.predict">predict() (svdynamics.SVDClassifier method)</a>
 
       <ul>
@@ -521,6 +545,8 @@ document.write(`
 <h2 id="S">S</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api.html#svdynamics.SVDClassifier.set_fit_request">set_fit_request() (svdynamics.SVDClassifier method)</a>
+</li>
       <li><a href="api.html#svdynamics.SVDClassifier.set_score_request">set_score_request() (svdynamics.SVDClassifier method)</a>
 
       <ul>
@@ -533,14 +559,14 @@ document.write(`
         <li><a href="api.html#svdynamics.SVDRegressor.shrinking">(svdynamics.SVDRegressor attribute)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api.html#svdynamics.SVDClassifier.support_">support_ (svdynamics.SVDClassifier property)</a>
 
       <ul>
         <li><a href="api.html#svdynamics.SVDRegressor.support_">(svdynamics.SVDRegressor property)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api.html#svdynamics.SVDClassifier.support_vectors_">support_vectors_ (svdynamics.SVDClassifier property)</a>
 
       <ul>

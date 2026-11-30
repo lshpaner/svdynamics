@@ -14,7 +14,7 @@ For this prerelease specifically:
 
 .. code-block:: bash
 
-   pip install svdynamics==0.0.1a3
+   pip install svdynamics==0.0.1a4
 
 
 Basic usage
@@ -224,6 +224,9 @@ The resulting adaptive composite kernel can be written as
 where :math:`\hat{w}_i` is a learned weight. When normalization is enabled,
 the base kernels in this expression are understood to be normalized using
 the training-derived scales.
+
+
+For domain-aware weighting, see :doc:`domain_adaptation`.
 
 
 Fixed versus adaptive weighting

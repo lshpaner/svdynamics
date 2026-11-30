@@ -20,6 +20,23 @@ AdaptiveCompositeKernel
    :show-inheritance:
 
 
+DomainAdaptiveCompositeKernel
+-----------------------------
+
+.. autoclass:: svdynamics.DomainAdaptiveCompositeKernel
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+
+Domain weighting utilities
+--------------------------
+
+.. autofunction:: svdynamics.domain.kernel_domain_discrepancy
+
+.. autofunction:: svdynamics.domain.domain_adaptive_weights
+
+
 SVDClassifier
 -------------
 

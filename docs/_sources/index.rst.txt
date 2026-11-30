@@ -18,7 +18,8 @@ Welcome to svdynamics!
 **Support Vector Dynamics** (``svdynamics``) is a lightweight Python library
 for weighted composite kernels in support vector machines. It supports
 fixed-weight kernels for classification and regression and adaptive
-kernel-target-alignment weighting for binary classification.
+kernel-target-alignment weighting for binary classification. Experimental
+domain-adaptive weighting also accounts for discrepancy between two source domains.
 
 Highlights
 ----------
@@ -40,5 +41,6 @@ Contents
    :caption: Documentation
 
    getting_started
+   domain_adaptation
    visualizations
    api
