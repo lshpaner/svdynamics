@@ -14,7 +14,7 @@ For this prerelease specifically:
 
 .. code-block:: bash
 
-   pip install svdynamics==0.0.1a4
+   pip install svdynamics==0.0.1a5
 
 
 Basic usage
@@ -79,6 +79,30 @@ zero; zero can be used to disable a component.
 
 When normalization is enabled, the base kernels are scaled before their
 weighted sum is computed.
+
+
+Feature-group kernels
+---------------------
+
+Introduced in version 0.0.1a5, built-in kernel specifications accept an
+optional ``features`` parameter containing zero-based column indices.
+Each component evaluates only its selected columns. Groups may overlap;
+indices within a group must be unique, nonnegative integers and in range.
+Omitting ``features`` retains the full-feature behavior.
+
+.. code-block:: python
+
+   kernel = CompositeKernel(
+       kernels=[
+           ("rbf", {"features": [0, 1], "gamma": 0.5}),
+           ("linear", {"features": [2, 3]}),
+       ],
+       weights=[0.7, 0.3],
+   )
+
+Feature indices refer to the input after preprocessing. Preserve column
+order between training and prediction. Feature groups also work with
+adaptive and domain-adaptive composite kernels; see :doc:`domain_adaptation`.
 
 
 Kernel normalization
