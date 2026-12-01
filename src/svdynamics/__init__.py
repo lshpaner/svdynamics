@@ -36,6 +36,7 @@ svdynamics supports both fixed-weight composite kernels and adaptive
 composite kernels whose weights are learned from training data using
 kernel-target alignment. Experimental domain-adaptive composite kernels
 also penalize distribution discrepancy between two training domains.
+Built-in composite kernels support positional feature subsets.
 
 svdynamics focuses on making kernel composition a first-class modeling
 primitive for support vector machines without requiring changes to the
@@ -44,7 +45,7 @@ underlying scikit-learn API.
 PyPI: https://pypi.org/project/svdynamics/
 Documentation: https://lshpaner.github.io/svdynamics/
 
-Version: 0.0.1a4
+Version: 0.0.1a5
 """
 
 
@@ -52,7 +53,7 @@ Version: 0.0.1a4
 __doc__ = detailed_doc
 
 
-__version__ = "0.0.1a4"
+__version__ = "0.0.1a5"
 __author__ = "Leonid Shpaner"
 __email__ = "lshpaner@ucla.edu"
 
