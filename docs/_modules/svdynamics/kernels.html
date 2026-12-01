@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>svdynamics.kernels &#8212; svdynamics 0.0.1a4 documentation</title>
+    <title>svdynamics.kernels &#8212; svdynamics 0.0.1a5 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd" />
   <script src="../../_static/vendor/fontawesome/6.1.2/js/all.min.js?digest=5b4479735964841361fd"></script>
 
-    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=ca099c8f"></script>
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=6e711896"></script>
     <script src="../../_static/doctools.js?v=888ff710"></script>
     <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -117,7 +117,7 @@
   
   
   
-    <p class="title logo__title">svdynamics 0.0.1a4 documentation</p>
+    <p class="title logo__title">svdynamics 0.0.1a5 documentation</p>
   
 </a></div>
     
@@ -414,7 +414,7 @@ document.write(`
 
         <span class="k">return</span> <span class="n">ParsedKernel</span><span class="p">(</span>
             <span class="n">kind</span><span class="o">=</span><span class="n">k</span><span class="p">,</span>
-            <span class="n">params</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
+            <span class="n">params</span><span class="o">=</span><span class="n">_validate_kernel_params</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
             <span class="n">fn</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="p">)</span>
 
@@ -424,6 +424,20 @@ document.write(`
         <span class="s2">&quot;a tuple like (&#39;rbf&#39;, {&#39;gamma&#39;: 0.1}), &quot;</span>
         <span class="s2">&quot;or a callable kernel(X, Y)-&gt;ndarray.&quot;</span>
     <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_kernel_params</span><span class="p">(</span><span class="n">params</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Copy parameters and validate optional positional feature indices.&quot;&quot;&quot;</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">&quot;features&quot;</span> <span class="ow">in</span> <span class="n">params</span><span class="p">:</span>
+        <span class="n">features</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;features&quot;</span><span class="p">])</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">features</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">features</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span>
+                <span class="ow">or</span> <span class="n">features</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s2">&quot;iu&quot;</span>
+                <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">features</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">features</span><span class="p">)</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">features</span><span class="o">.</span><span class="n">size</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;features must be nonempty, unique, nonnegative integer indices&quot;</span><span class="p">)</span>
+        <span class="n">params</span><span class="p">[</span><span class="s2">&quot;features&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">features</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">params</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_compute_kernel</span><span class="p">(</span>
@@ -481,6 +495,13 @@ document.write(`
         <span class="n">K</span> <span class="o">=</span> <span class="n">parsed</span><span class="o">.</span><span class="n">fn</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>
 
+    <span class="n">params</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">parsed</span><span class="o">.</span><span class="n">params</span><span class="p">)</span>
+    <span class="n">features</span> <span class="o">=</span> <span class="n">params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;features&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">features</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">max</span><span class="p">(</span><span class="n">features</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">or</span> <span class="nb">max</span><span class="p">(</span><span class="n">features</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">Y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;features contains an out-of-range column index&quot;</span><span class="p">)</span>
+        <span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="n">X</span><span class="p">[:,</span> <span class="n">features</span><span class="p">],</span> <span class="n">Y</span><span class="p">[:,</span> <span class="n">features</span><span class="p">]</span>
+
     <span class="k">if</span> <span class="n">parsed</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;linear&quot;</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">linear_kernel</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span>
 
@@ -488,21 +509,21 @@ document.write(`
         <span class="k">return</span> <span class="n">rbf_kernel</span><span class="p">(</span>
             <span class="n">X</span><span class="p">,</span>
             <span class="n">Y</span><span class="p">,</span>
-            <span class="o">**</span><span class="n">parsed</span><span class="o">.</span><span class="n">params</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">params</span><span class="p">,</span>
         <span class="p">)</span>
 
     <span class="k">if</span> <span class="n">parsed</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;poly&quot;</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">polynomial_kernel</span><span class="p">(</span>
             <span class="n">X</span><span class="p">,</span>
             <span class="n">Y</span><span class="p">,</span>
-            <span class="o">**</span><span class="n">parsed</span><span class="o">.</span><span class="n">params</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">params</span><span class="p">,</span>
         <span class="p">)</span>
 
     <span class="k">if</span> <span class="n">parsed</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;sigmoid&quot;</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">sigmoid_kernel</span><span class="p">(</span>
             <span class="n">X</span><span class="p">,</span>
             <span class="n">Y</span><span class="p">,</span>
-            <span class="o">**</span><span class="n">parsed</span><span class="o">.</span><span class="n">params</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">params</span><span class="p">,</span>
         <span class="p">)</span>
 
     <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
@@ -665,6 +686,8 @@ document.write(`
 
 <span class="sd">        - &quot;rbf&quot;, &quot;linear&quot;, &quot;poly&quot;, or &quot;sigmoid&quot;</span>
 <span class="sd">        - (&quot;rbf&quot;, {&quot;gamma&quot;: 0.1}), etc.</span>
+<span class="sd">        - (&quot;rbf&quot;, {&quot;features&quot;: [0, 2]}) for positional feature subsets.</span>
+<span class="sd">          Feature groups may overlap; omitted features use all columns.</span>
 <span class="sd">        - callable kernel(X, Y) -&gt; ndarray</span>
 
 <span class="sd">    weights:</span>
@@ -970,9 +993,8 @@ document.write(`
 <span class="sd">    relative squared MMD between two training domains. It does not</span>
 <span class="sd">    guarantee domain invariance or out-of-domain generalization.</span>
 
-<span class="sd">    Fit this kernel explicitly with X, binary y, and two-domain labels</span>
-<span class="sd">    before using it as a callable. SVDClassifier does not yet provide</span>
-<span class="sd">    a domain-label interface.</span>
+<span class="sd">    Fit with X, binary y, and two-domain labels, either directly or</span>
+<span class="sd">    through SVDClassifier.fit(X, y, domains=domains).</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="n">penalty</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span>

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Getting started &#8212; svdynamics 0.0.1a4 documentation</title>
+    <title>Getting started &#8212; svdynamics 0.0.1a5 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd" />
   <script src="_static/vendor/fontawesome/6.1.2/js/all.min.js?digest=5b4479735964841361fd"></script>
 
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=ca099c8f"></script>
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=6e711896"></script>
     <script src="_static/doctools.js?v=888ff710"></script>
     <script src="_static/sphinx_highlight.js?v=4825356b"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">svdynamics 0.0.1a4 documentation</p>
+    <p class="title logo__title">svdynamics 0.0.1a5 documentation</p>
   
 </a></div>
     
@@ -363,7 +363,7 @@ document.write(`
 </pre></div>
 </div>
 <p>For this prerelease specifically:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">svdynamics</span><span class="o">==</span><span class="m">0</span>.0.1a4
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">svdynamics</span><span class="o">==</span><span class="m">0</span>.0.1a5
 </pre></div>
 </div>
 </section>
@@ -420,6 +420,26 @@ With <code class="docutils literal notranslate"><span class="pre">CompositeKerne
 zero; zero can be used to disable a component.</p>
 <p>When normalization is enabled, the base kernels are scaled before their
 weighted sum is computed.</p>
+</section>
+<section id="feature-group-kernels">
+<h2>Feature-group kernels<a class="headerlink" href="#feature-group-kernels" title="Permalink to this heading">#</a></h2>
+<p>Introduced in version 0.0.1a5, built-in kernel specifications accept an
+optional <code class="docutils literal notranslate"><span class="pre">features</span></code> parameter containing zero-based column indices.
+Each component evaluates only its selected columns. Groups may overlap;
+indices within a group must be unique, nonnegative integers and in range.
+Omitting <code class="docutils literal notranslate"><span class="pre">features</span></code> retains the full-feature behavior.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">kernel</span> <span class="o">=</span> <span class="n">CompositeKernel</span><span class="p">(</span>
+    <span class="n">kernels</span><span class="o">=</span><span class="p">[</span>
+        <span class="p">(</span><span class="s2">&quot;rbf&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;features&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;gamma&quot;</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">}),</span>
+        <span class="p">(</span><span class="s2">&quot;linear&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;features&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]}),</span>
+    <span class="p">],</span>
+    <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Feature indices refer to the input after preprocessing. Preserve column
+order between training and prediction. Feature groups also work with
+adaptive and domain-adaptive composite kernels; see <a class="reference internal" href="domain_adaptation.html"><span class="doc">Domain-adaptive composite kernels</span></a>.</p>
 </section>
 <section id="kernel-normalization">
 <h2>Kernel normalization<a class="headerlink" href="#kernel-normalization" title="Permalink to this heading">#</a></h2>
@@ -651,6 +671,7 @@ or repair them.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installation">Installation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-usage">Basic usage</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-composite-kernels-work">How composite kernels work</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#feature-group-kernels">Feature-group kernels</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-normalization">Kernel normalization</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adaptive-composite-kernels">Adaptive composite kernels</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-target-alignment">Kernel-target alignment</a></li>

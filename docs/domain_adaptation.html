@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Domain-adaptive composite kernels &#8212; svdynamics 0.0.1a4 documentation</title>
+    <title>Domain-adaptive composite kernels &#8212; svdynamics 0.0.1a5 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd" />
   <script src="_static/vendor/fontawesome/6.1.2/js/all.min.js?digest=5b4479735964841361fd"></script>
 
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=ca099c8f"></script>
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=6e711896"></script>
     <script src="_static/doctools.js?v=888ff710"></script>
     <script src="_static/sphinx_highlight.js?v=4825356b"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">svdynamics 0.0.1a4 documentation</p>
+    <p class="title logo__title">svdynamics 0.0.1a5 documentation</p>
   
 </a></div>
     
@@ -439,6 +439,72 @@ setting, but RBF performed best. This heuristic does not guarantee domain
 invariance or improved generalization. Statistical significance and
 real-world effectiveness have not been established.</p>
 </section>
+<section id="feature-group-domain-adaptation">
+<h2>Feature-group domain adaptation<a class="headerlink" href="#feature-group-domain-adaptation" title="Permalink to this heading">#</a></h2>
+<p>Version 0.0.1a5 allows each built-in component to use a different feature
+subset. This lets the weighting heuristic downweight groups that exhibit
+large source-domain discrepancies rather than only choosing among kernels
+that all see the same features.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">kernel</span> <span class="o">=</span> <span class="n">DomainAdaptiveCompositeKernel</span><span class="p">(</span>
+    <span class="n">kernels</span><span class="o">=</span><span class="p">[</span>
+        <span class="p">(</span><span class="s2">&quot;rbf&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;features&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;gamma&quot;</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">}),</span>
+        <span class="p">(</span><span class="s2">&quot;rbf&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;features&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="s2">&quot;gamma&quot;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}),</span>
+        <span class="p">(</span><span class="s2">&quot;rbf&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;features&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="s2">&quot;gamma&quot;</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">}),</span>
+    <span class="p">],</span>
+    <span class="n">penalty</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="c1"># X_train must contain the five columns in the specified order.</span>
+<span class="n">clf</span> <span class="o">=</span> <span class="n">SVDClassifier</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="n">kernel</span><span class="p">)</span>
+<span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">domains</span><span class="o">=</span><span class="n">domains_train</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="feature-group-benchmark">
+<h2>Feature-group benchmark<a class="headerlink" href="#feature-group-benchmark" title="Permalink to this heading">#</a></h2>
+<p>Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">experiments/feature_group_shift.py</span></code> from the repository root.
+The experiment uses predefined signal, nuisance, and noise feature groups,
+two source domains, and an unseen third domain across 20 paired seeds.</p>
+<table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Accuracy (mean ± SD)</p></th>
+<th class="head"><p>ROC-AUC (mean ± SD)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Full-feature RBF</p></td>
+<td><p>0.7545 ± 0.0333</p></td>
+<td><p>0.9060 ± 0.0270</p></td>
+</tr>
+<tr class="row-odd"><td><p>Uniform feature groups</p></td>
+<td><p>0.8310 ± 0.0331</p></td>
+<td><p>0.9184 ± 0.0322</p></td>
+</tr>
+<tr class="row-even"><td><p>Alignment-weighted feature groups</p></td>
+<td><p>0.8347 ± 0.0324</p></td>
+<td><p>0.9206 ± 0.0327</p></td>
+</tr>
+<tr class="row-odd"><td><p>Domain-adaptive groups (penalty 10)</p></td>
+<td><p>0.8637 ± 0.0275</p></td>
+<td><p>0.9415 ± 0.0181</p></td>
+</tr>
+<tr class="row-even"><td><p>Oracle signal-only kernel</p></td>
+<td><p>0.8648 ± 0.0251</p></td>
+<td><p>0.9369 ± 0.0190</p></td>
+</tr>
+</tbody>
+</table>
+<p>At penalty 10, the paired mean improvement over alignment-weighted groups
+was 0.0290 in accuracy (pointwise 95% t interval 0.0185 to 0.0395)
+and 0.0209 in ROC-AUC (0.0121 to 0.0298). Mean nuisance-group weight
+fell from 0.3532 to 0.0529.</p>
+<p>These results are exploratory. Feature groups were defined using knowledge
+of the synthetic generator, and the penalty sweep was evaluated on the
+same held-out domain scenarios. The intervals are not adjusted for
+multiple comparisons. Neither an optimal penalty nor real-world
+generalizability has been established. Select penalties using source-only
+validation before evaluating independent target domains.</p>
+</section>
 </section>
 
 
@@ -488,6 +554,8 @@ real-world effectiveness have not been established.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#method">Method</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#synthetic-benchmark">Synthetic benchmark</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#feature-group-domain-adaptation">Feature-group domain adaptation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#feature-group-benchmark">Feature-group benchmark</a></li>
 </ul>
   </nav></div>
 

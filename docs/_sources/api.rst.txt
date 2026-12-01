@@ -5,6 +5,9 @@ API reference
 CompositeKernel
 ---------------
 
+Built-in kernel specifications may include a ``features`` parameter with
+zero-based column indices, as described in :doc:`getting_started`.
+
 .. autoclass:: svdynamics.CompositeKernel
    :members:
    :undoc-members:
