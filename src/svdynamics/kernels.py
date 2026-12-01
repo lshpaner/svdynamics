@@ -62,7 +62,7 @@ def _parse_kernel_spec(spec: KernelSpec) -> ParsedKernel:
 
         return ParsedKernel(
             kind=k,
-            params=dict(spec[1]),
+            params=_validate_kernel_params(spec[1]),
             fn=None,
         )
 
@@ -72,6 +72,20 @@ def _parse_kernel_spec(spec: KernelSpec) -> ParsedKernel:
         "a tuple like ('rbf', {'gamma': 0.1}), "
         "or a callable kernel(X, Y)->ndarray."
     )
+
+
+def _validate_kernel_params(params):
+    """Copy parameters and validate optional positional feature indices."""
+    params = dict(params)
+    if "features" in params:
+        features = np.asarray(params["features"])
+        if (features.ndim != 1 or features.size == 0
+                or features.dtype.kind not in "iu"
+                or np.any(features < 0)
+                or np.unique(features).size != features.size):
+            raise ValueError("features must be nonempty, unique, nonnegative integer indices")
+        params["features"] = tuple(int(i) for i in features)
+    return params
 
 
 def _compute_kernel(
@@ -129,6 +143,13 @@ def _compute_kernel_raw(
         K = parsed.fn(X, Y)
         return np.asarray(K)
 
+    params = dict(parsed.params)
+    features = params.pop("features", None)
+    if features is not None:
+        if max(features) >= X.shape[1] or max(features) >= Y.shape[1]:
+            raise ValueError("features contains an out-of-range column index")
+        X, Y = X[:, features], Y[:, features]
+
     if parsed.kind == "linear":
         return linear_kernel(X, Y)
 
@@ -136,21 +157,21 @@ def _compute_kernel_raw(
         return rbf_kernel(
             X,
             Y,
-            **parsed.params,
+            **params,
         )
 
     if parsed.kind == "poly":
         return polynomial_kernel(
             X,
             Y,
-            **parsed.params,
+            **params,
         )
 
     if parsed.kind == "sigmoid":
         return sigmoid_kernel(
             X,
             Y,
-            **parsed.params,
+            **params,
         )
 
     raise RuntimeError(
@@ -313,6 +334,8 @@ class CompositeKernel:
 
         - "rbf", "linear", "poly", or "sigmoid"
         - ("rbf", {"gamma": 0.1}), etc.
+        - ("rbf", {"features": [0, 2]}) for positional feature subsets.
+          Feature groups may overlap; omitted features use all columns.
         - callable kernel(X, Y) -> ndarray
 
     weights:
@@ -618,9 +641,8 @@ class DomainAdaptiveCompositeKernel(CompositeKernel):
     relative squared MMD between two training domains. It does not
     guarantee domain invariance or out-of-domain generalization.
 
-    Fit this kernel explicitly with X, binary y, and two-domain labels
-    before using it as a callable. SVDClassifier does not yet provide
-    a domain-label interface.
+    Fit with X, binary y, and two-domain labels, either directly or
+    through SVDClassifier.fit(X, y, domains=domains).
     """
 
     penalty: float = 0.5
