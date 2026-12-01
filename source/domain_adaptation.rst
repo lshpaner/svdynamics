@@ -90,3 +90,67 @@ The domain penalty modestly improved the adaptive composite in this
 setting, but RBF performed best. This heuristic does not guarantee domain
 invariance or improved generalization. Statistical significance and
 real-world effectiveness have not been established.
+
+
+Feature-group domain adaptation
+-------------------------------
+
+Version 0.0.1a5 allows each built-in component to use a different feature
+subset. This lets the weighting heuristic downweight groups that exhibit
+large source-domain discrepancies rather than only choosing among kernels
+that all see the same features.
+
+.. code-block:: python
+
+   kernel = DomainAdaptiveCompositeKernel(
+       kernels=[
+           ("rbf", {"features": [0, 1], "gamma": 0.5}),
+           ("rbf", {"features": [2], "gamma": 1.0}),
+           ("rbf", {"features": [3, 4], "gamma": 0.5}),
+       ],
+       penalty=10.0,
+   )
+   # X_train must contain the five columns in the specified order.
+   clf = SVDClassifier(kernel=kernel)
+   clf.fit(X_train, y_train, domains=domains_train)
+
+Feature-group benchmark
+-----------------------
+
+Run ``python experiments/feature_group_shift.py`` from the repository root.
+The experiment uses predefined signal, nuisance, and noise feature groups,
+two source domains, and an unseen third domain across 20 paired seeds.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Model
+     - Accuracy (mean ± SD)
+     - ROC-AUC (mean ± SD)
+   * - Full-feature RBF
+     - 0.7545 ± 0.0333
+     - 0.9060 ± 0.0270
+   * - Uniform feature groups
+     - 0.8310 ± 0.0331
+     - 0.9184 ± 0.0322
+   * - Alignment-weighted feature groups
+     - 0.8347 ± 0.0324
+     - 0.9206 ± 0.0327
+   * - Domain-adaptive groups (penalty 10)
+     - 0.8637 ± 0.0275
+     - 0.9415 ± 0.0181
+   * - Oracle signal-only kernel
+     - 0.8648 ± 0.0251
+     - 0.9369 ± 0.0190
+
+At penalty 10, the paired mean improvement over alignment-weighted groups
+was 0.0290 in accuracy (pointwise 95% t interval 0.0185 to 0.0395)
+and 0.0209 in ROC-AUC (0.0121 to 0.0298). Mean nuisance-group weight
+fell from 0.3532 to 0.0529.
+
+These results are exploratory. Feature groups were defined using knowledge
+of the synthetic generator, and the penalty sweep was evaluated on the
+same held-out domain scenarios. The intervals are not adjusted for
+multiple comparisons. Neither an optimal penalty nor real-world
+generalizability has been established. Select penalties using source-only
+validation before evaluating independent target domains.
