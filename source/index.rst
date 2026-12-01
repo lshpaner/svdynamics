@@ -29,6 +29,7 @@ Highlights
 ----------
 
 - Combine linear, RBF, polynomial, sigmoid, and custom kernels.
+- Apply built-in kernels to selected feature groups.
 - Learn non-negative kernel weights for binary classification.
 - Fit normalization scales on training data for consistent predictions.
 - Integrate with scikit-learn pipelines, cross-validation, and grid search.
