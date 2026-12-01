@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.1a5
+
+- Add positional feature subsets to built-in composite kernel specifications.
+- Add 16 feature-group tests and include them in default pytest discovery.
+- Add a reproducible feature-group domain-shift benchmark with exploratory penalty sweep and paired intervals.
+
 ## 0.0.1a4
 
 - Add experimental `DomainAdaptiveCompositeKernel` for binary classification with two training domains.
