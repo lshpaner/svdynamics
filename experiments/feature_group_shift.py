@@ -4,12 +4,9 @@ Run: python experiments/feature_group_shift.py
 Feature groups are known from the synthetic generator, not learned.
 Penalty values are exploratory, not selected using the held-out domain.
 """
-from functools import partial
-
 import numpy as np
 from scipy.stats import t
 from sklearn.metrics import accuracy_score, roc_auc_score
-from sklearn.metrics.pairwise import rbf_kernel
 from sklearn.preprocessing import StandardScaler
 
 from domain_shift import make_domain
@@ -24,10 +21,6 @@ PENALTIES = (0.0, 0.5, 1.0, 2.0, 5.0, 10.0)
 GROUPS = {"signal": (0, 1), "nuisance": (2,), "noise": (3, 4)}
 
 
-def group_rbf(X, Y, columns):
-    return rbf_kernel(X[:, columns], Y[:, columns], gamma=1.0 / len(columns))
-
-
 def run(seed):
     rng = np.random.RandomState(seed)
     Xa, ya = make_domain(rng, 150, -2.0, 1.5)
@@ -38,7 +31,8 @@ def run(seed):
     domains = np.repeat([0, 1], 150)
     scaler = StandardScaler().fit(X)
     X, Xt = scaler.transform(X), scaler.transform(Xt)
-    groups = [partial(group_rbf, columns=c) for c in GROUPS.values()]
+    groups = [("rbf", {"features": c, "gamma": 1.0 / len(c)})
+              for c in GROUPS.values()]
     full = ["linear", "rbf", "poly"]
     models = {
         "rbf": SVDClassifier(kernel="rbf"),
