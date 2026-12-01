@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "svdynamics"
-version = "0.0.1a4"
+version = "0.0.1a5"
 description = "Support Vector Dynamics: mixed (composite) kernels for scikit-learn SVMs."
 readme = "readme_pypi.md"
 requires-python = ">=3.8"
@@ -30,5 +30,5 @@ packages = ["src/svdynamics"]
 include = ["/src/svdynamics", "/readme_pypi.md", "/LICENSE.MD", "/pyproject.toml"]
 
 [tool.pytest.ini_options]
-testpaths = ["unittests"]
+testpaths = ["unittests", "tests"]
 addopts = "-q"
