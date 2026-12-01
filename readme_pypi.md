@@ -187,6 +187,32 @@ This is a heuristic, not a guarantee of domain invariance or improved
 generalization. These results represent one synthetic setting and do not
 establish statistical significance or real-world effectiveness.
 
+## Feature-group kernels
+
+Each built-in kernel can operate on a subset of input columns using
+zero-based integer indices. Groups may overlap; omitting `features`
+uses all columns. This works with fixed, adaptive and domain-adaptive
+composite kernels.
+
+```python
+kernel = DomainAdaptiveCompositeKernel(
+    kernels=[
+        ("rbf", {"features": [0, 1]}),
+        ("rbf", {"features": [2]}),
+        ("rbf", {"features": [3, 4]}),
+    ],
+    penalty=5.0,
+)
+# Fit SVDClassifier(kernel=kernel) with X, y and domains.
+```
+
+Run `python experiments/feature_group_shift.py` from a source checkout.
+Across 20 synthetic seeds, group alignment achieved accuracy 0.8347 and
+ROC-AUC 0.9206; domain-penalized group weighting at penalty 10 achieved
+0.8637 and 0.9415, respectively. The mean nuisance weight fell from
+0.3532 to 0.0529. Groups were predefined using the synthetic generator;
+the penalty sweep is exploratory, not independent hyperparameter validation.
+
 ## 📄 Official Documentation
 
 https://lshpaner.github.io/svdynamics
@@ -199,7 +225,7 @@ https://lshpaner.github.io/svdynamics
 
 ## 📚 Citing `svdynamics`
 
-Current release: `0.0.1a4`.
+Current release: `0.0.1a5`.
 
 If you use `svdynamics` in your research or projects, please consider citing it.
 The following citation refers to the previously archived Zenodo release.
